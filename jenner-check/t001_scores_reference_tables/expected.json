@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T19:14:25.900536Z",
+  "_captured_run_id": "r_3232e0175ba1486fbf5188f48d0b2992",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.____PROCTCAE_VARS has 124 observations and 3 variables.",
+    "NOTE: The data set WORK.____MAP_REF has 7 observations and 4 variables.",
+    "NOTE: The data set WORK.CHECK has 10 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,55 @@
+                                                   The Jenner System               19:14 Monday, December 14, 2026     1
+
+                                     Obs    text                 sev    frq     yn
+
+                                       1    None                   0    100    100
+                                       2    Mild                   1    100    100
+                                       3    Moderate               2    100    100
+                                       4    Severe                 3    100    100
+                                       5    Very severe            4    100    100
+                                       6    Never                100      0    100
+                                       7    Occasionally         100      2    100
+                                       8    Almost constantly    100      4    100
+                                       9    Yes                  100    100      1
+                                      10    No                   100    100      0
+
+                                                   The Jenner System               19:14 Monday, December 14, 2026     2
+
+                          Obs    name               short_label
+
+                           1     PROCTCAE_1A_SCL    Dry Mouth Severity
+                           2     PROCTCAE_2A_SCL    Difficulty Swallowing Severity
+                           3     PROCTCAE_3A_SCL    Mouth or Throat Sores Severity
+                           4     PROCTCAE_3B_SCL    Mouth or Throat Sores Interference
+                           5     PROCTCAE_4A_SCL    Skin Cracking at Corners of Mouth Severity
+                           6     PROCTCAE_5A_IND    Voice Changes Presence
+                           7     PROCTCAE_6A_SCL    Hoarse Voice Severity
+                           8     PROCTCAE_7A_SCL    Problems Tasting Severity
+
+                                                   The Jenner System               19:14 Monday, December 14, 2026     3
+
+                              Obs    comp_label                           name
+
+                                1    Dry Mouth                            PROCTCAE_1_COMP
+                                2    Difficulty Swallowing                PROCTCAE_2_COMP
+                                3    Mouth or Throat Sores                PROCTCAE_3_COMP
+                                4    Skin Cracking at Corners of Mouth    PROCTCAE_4_COMP
+                                5    Voice Changes                        PROCTCAE_5_COMP
+                                6    Hoarse Voice                         PROCTCAE_6_COMP
+                                7    Problems Tasting                     PROCTCAE_7_COMP
+                                8    Decreased Appetite                   PROCTCAE_8_COMP
+                                9    Nausea                               PROCTCAE_9_COMP
+                               10    Vomiting                             PROCTCAE_10_COMP
+
+                                                   The Jenner System               19:14 Monday, December 14, 2026     4
+
+ Obs   fmt           qset                                                     whr                                  rank
+
+  1    frq           16 67                                                    frq ^="" and sev ="" and int =""       1
+  2    sev           1 2 4 6 7 15 21 25 26 28 30 36 45 60 61 66 68 71 72 80   frq ="" and sev ^="" and int =""       2
+  3    int           27 59                                                    frq ="" and sev ="" and int ^=""       3
+  4    frq sev       9 10 11 13 14 23 74 75 77 78                             frq ^="" and sev ^="" and int =""      4
+  5    frq int       18 62 63 65                                              frq ^="" and sev ="" and int ^=""      5
+  6    sev int       3 8 19 20 39 40 41 44 46 47 52 53                        frq ="" and sev ^="" and int ^=""      6
+  7    frq sev int   17 22 48 49 50 51 54 55 56                               frq ^="" and sev ^="" and int ^=""     7
+
