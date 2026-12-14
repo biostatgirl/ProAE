@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_scores_reference_tables",
+  "source_file": "SAS/Scoring/PROCTCAE_scores.sas",
+  "source_blob_sha": "d7c00cb17d46f3f26a92727afdf82bf8268bb66c",
+  "source_commit": "1e2c35c2d75e7620eb4760eb3980838381b857f8",
+  "notes": "Macro-free fragment of PROCTCAE_scores.sas (lines 170-488, 572-660, 976-1004) run unchanged: item reference table, composite lookup, text-to-score informats, composite mapping; plus a short check step applying the informats to inline text responses."
+}

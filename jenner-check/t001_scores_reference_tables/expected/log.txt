@@ -1,0 +1,586 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Statements below are taken unchanged from SAS/Scoring/PROCTCAE_scores.sas (lines 170-488, 572-660, 976-1004): the PRO-CTCAE item reference table,
+5             the composite-grade lookup, the text-to-score informats and the composite item mapping. */
+6          	 data ____proctcae_vars;
+7          		 length fmt_name $9 name $16 short_label $50;
+8          		 fmt_name='sev_5_fmt' ;name='PROCTCAE_1A_SCL' ;short_label='Dry Mouth Severity' ; output;
+9          		 fmt_name='sev_5_fmt' ;name='PROCTCAE_2A_SCL' ;short_label='Difficulty Swallowing Severity' ; output;
+10         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_3A_SCL' ;short_label='Mouth or Throat Sores Severity' ; output;
+11         		 fmt_name='int_5_fmt' ;name='PROCTCAE_3B_SCL' ;short_label='Mouth or Throat Sores Interference' ; output;
+12         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_4A_SCL' ;short_label='Skin Cracking at Corners of Mouth Severity' ; output;
+13         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_5A_IND' ;short_label='Voice Changes Presence' ; output;
+14         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_6A_SCL' ;short_label='Hoarse Voice Severity' ; output;
+15         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_7A_SCL' ;short_label='Problems Tasting Severity' ; output;
+16         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_8A_SCL' ;short_label='Decreased Appetite Severity' ; output;
+17         		 fmt_name='int_5_fmt' ;name='PROCTCAE_8B_SCL' ;short_label='Decreased Appetite Interference' ; output;
+18         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_9A_SCL' ;short_label='Nausea Frequency' ; output;
+19         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_9B_SCL' ;short_label='Nausea Severity' ; output;
+20         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_10A_SCL' ;short_label='Vomiting Frequency' ; output;
+21         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_10B_SCL' ;short_label='Vomiting Severity' ; output;
+22         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_11A_SCL' ;short_label='Heartburn Frequency' ; output;
+23         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_11B_SCL' ;short_label='Heartburn Severity' ; output;
+24         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_12A_IND' ;short_label='Increased Flatulence Presence' ; output;
+25         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_13A_SCL' ;short_label='Bloating of Abdomen Frequency' ; output;
+26         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_13B_SCL' ;short_label='Bloating of Abdomen Severity' ; output;
+27         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_14A_SCL' ;short_label='Hiccups Frequency' ; output;
+28         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_14B_SCL' ;short_label='Hiccups Severity' ; output;
+29         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_15A_SCL' ;short_label='Constipation Severity' ; output;
+30         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_16A_SCL' ;short_label='Diarrhea Frequency' ; output;
+31         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_17A_SCL' ;short_label='Pain in Abdomen Frequency' ; output;
+32         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_17B_SCL' ;short_label='Pain in Abdomen Severity' ; output;
+33         		 fmt_name='int_5_fmt' ;name='PROCTCAE_17C_SCL' ;short_label='Pain in Abdomen Interference' ; output;
+34         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_18A_SCL' ;short_label='Loss of Bowel Control Frequency' ; output;
+35         		 fmt_name='int_5_fmt' ;name='PROCTCAE_18B_SCL' ;short_label='Loss of Bowel Control Interference' ; output;
+36         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_19A_SCL' ;short_label='Shortness of Breath Severity' ; output;
+37         		 fmt_name='int_5_fmt' ;name='PROCTCAE_19B_SCL' ;short_label='Shortness of Breath Interference' ; output;
+38         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_20A_SCL' ;short_label='Cough Severity' ; output;
+39         		 fmt_name='int_5_fmt' ;name='PROCTCAE_20B_SCL' ;short_label='Cough Interference' ; output;
+40         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_21A_SCL' ;short_label='Wheezing Severity' ; output;
+41         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_22A_SCL' ;short_label='Arm or Leg Swelling Frequency' ; output;
+42         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_22B_SCL' ;short_label='Arm or Leg Swelling Severity' ; output;
+43         		 fmt_name='int_5_fmt' ;name='PROCTCAE_22C_SCL' ;short_label='Arm or Leg Swelling Interference' ; output;
+44         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_23A_SCL' ;short_label='Pounding/Racing Heartbeat Frequency' ; output;
+45         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_23B_SCL' ;short_label='Pounding/Racing Heartbeat Severity' ; output;
+46         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_24A_IND' ;short_label='Rash Presence' ; output;
+47         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_25A_SCL' ;short_label='Dry Skin Severity' ; output;
+48         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_26A_SCL' ;short_label='Acne/Pimples Severity' ; output;
+49         		 fmt_name='int_5_fmt' ;name='PROCTCAE_27A_SCL' ;short_label='Hair Loss Amount' ; output;
+50         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_28A_SCL' ;short_label='Itchy Skin Severity' ; output;
+51         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_29A_IND' ;short_label='Hives Presence' ; output;
+52         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_30A_SCL' ;short_label='Hand-Foot Syndrome Severity' ; output;
+53         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_31A_IND' ;short_label='Nail Loss Presence' ; output;
+54         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_32A_IND' ;short_label='Nail Ridges/Bumps Presence' ; output;
+55         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_33A_IND' ;short_label='Nail Color Change Presence' ; output;
+56         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_34A_IND' ;short_label='Sunlight Skin Sensitivity Presence' ; output;
+57         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_35A_IND' ;short_label='Bed Sores Presence' ; output;
+58         		 fmt_name='sev_6_fmt' ;name='PROCTCAE_36A_SCL' ;short_label='Radiation Burns Severity' ; output;
+59         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_37A_IND' ;short_label='Darkening of Skin Presence' ; output;
+60         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_38A_IND' ;short_label='Stretch Marks Presence' ; output;
+61         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_39A_SCL' ;short_label='Numbness/Tingling in Hands/Feet Severity' ; output;
+62         		 fmt_name='int_5_fmt' ;name='PROCTCAE_39B_SCL' ;short_label='Numbness/Tingling in Hands/Feet Interference' ; output;
+63         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_40A_SCL' ;short_label='Dizziness Severity' ; output;
+64         		 fmt_name='int_5_fmt' ;name='PROCTCAE_40B_SCL' ;short_label='Dizziness Interference' ; output;
+65         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_41A_SCL' ;short_label='Blurry Vision Severity' ; output;
+66         		 fmt_name='int_5_fmt' ;name='PROCTCAE_41B_SCL' ;short_label='Blurry Vision Intererence' ; output;
+67         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_42A_IND' ;short_label='Flashing Lights in Eyes Presence' ; output;
+68         		 fmt_name='yn_2_fmt' ;name='PROCTCAE_43A_IND' ;short_label='Eye Floaters Presence' ; output;
+69         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_44A_SCL' ;short_label='Watery Eyes Severity' ; output;
+70         		 fmt_name='int_5_fmt' ;name='PROCTCAE_44B_SCL' ;short_label='Watery Eyes Interference' ; output;
+71         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_45A_SCL' ;short_label='Ringing in Ears Severity' ; output;
+72         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_46A_SCL' ;short_label='Concentration Problems Severity' ; output;
+73         		 fmt_name='int_5_fmt' ;name='PROCTCAE_46B_SCL' ;short_label='Concentration Problems Interference' ; output;
+74         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_47A_SCL' ;short_label='Memory Problems Severity' ; output;
+75         		 fmt_name='int_5_fmt' ;name='PROCTCAE_47B_SCL' ;short_label='Memory Problems Interference' ; output;
+76         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_48A_SCL' ;short_label='Pain Frequency' ; output;
+77         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_48B_SCL' ;short_label='Pain Severity' ; output;
+78         		 fmt_name='int_5_fmt' ;name='PROCTCAE_48C_SCL' ;short_label='Pain Interference' ; output;
+79         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_49A_SCL' ;short_label='Headache Frequency' ; output;
+80         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_49B_SCL' ;short_label='Headache Severity' ; output;
+81         		 fmt_name='int_5_fmt' ;name='PROCTCAE_49C_SCL' ;short_label='Headache Interference' ; output;
+82         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_50A_SCL' ;short_label='Aching Muscles Frequency' ; output;
+83         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_50B_SCL' ;short_label='Aching Muscles Severity' ; output;
+84         		 fmt_name='int_5_fmt' ;name='PROCTCAE_50C_SCL' ;short_label='Aching Muscles Interference' ; output;
+85         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_51A_SCL' ;short_label='Aching Joints Frequency' ; output;
+86         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_51B_SCL' ;short_label='Aching Joints Severity' ; output;
+87         		 fmt_name='int_5_fmt' ;name='PROCTCAE_51C_SCL' ;short_label='Aching Joints Interference' ; output;
+88         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_52A_SCL' ;short_label='Insomnia Severity' ; output;
+89         		 fmt_name='int_5_fmt' ;name='PROCTCAE_52B_SCL' ;short_label='Insomnia Interference' ; output;
+90         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_53A_SCL' ;short_label='Fatigue Severity' ; output;
+91         		 fmt_name='int_5_fmt' ;name='PROCTCAE_53B_SCL' ;short_label='Fatigue Interference' ; output;
+92         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_54A_SCL' ;short_label='Anxiety Frequency' ; output;
+93         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_54B_SCL' ;short_label='Anxiety Severity' ; output;
+94         		 fmt_name='int_5_fmt' ;name='PROCTCAE_54C_SCL' ;short_label='Anxiety Interference' ; output;
+95         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_55A_SCL' ;short_label='Nothing Could Cheer You Up Frequency' ; output;
+96         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_55B_SCL' ;short_label='Nothing Could Cheer You Up Severity' ; output;
+97         		 fmt_name='int_5_fmt' ;name='PROCTCAE_55C_SCL' ;short_label='Nothing Could Cheer You Up Interference' ; output;
+98         		 fmt_name='frq_5_fmt' ;name='PROCTCAE_56A_SCL' ;short_label='Sad/Unhappy Feelings Frequency' ; output;
+99         		 fmt_name='sev_5_fmt' ;name='PROCTCAE_56B_SCL' ;short_label='Sad/Unhappy Feelings Severity' ; output;
+100        		 fmt_name='int_5_fmt' ;name='PROCTCAE_56C_SCL' ;short_label='Sad/Unhappy Feelings Interference' ; output;
+101        		 fmt_name='yn_3_fmt' ;name='PROCTCAE_57A_IND' ;short_label='Irregular Periods Presence' ; output;
+102        		 fmt_name='yn_3_fmt' ;name='PROCTCAE_58A_IND' ;short_label='Missed Periods Presence' ; output;
+103        		 fmt_name='int_5_fmt' ;name='PROCTCAE_59A_SCL' ;short_label='Unusual Vaginal Discharge Interference' ; output;
+104        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_60A_SCL' ;short_label='Vaginal Dryness Severity' ; output;
+105        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_61A_SCL' ;short_label='Pain/Burning with Urination Severity' ; output;
+106        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_62A_SCL' ;short_label='Urinary Urgency Frequency' ; output;
+107        		 fmt_name='int_5_fmt' ;name='PROCTCAE_62B_SCL' ;short_label='Urinary Urgency Interference' ; output;
+108        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_63A_SCL' ;short_label='Frequent Urination Frequency' ; output;
+109        		 fmt_name='int_5_fmt' ;name='PROCTCAE_63B_SCL' ;short_label='Frequent Urination Interference' ; output;
+110        		 fmt_name='yn_2_fmt' ;name='PROCTCAE_64A_IND' ;short_label='Urine Color Change Presence' ; output;
+111        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_65A_SCL' ;short_label='Loss of Urine Control Frequency' ; output;
+112        		 fmt_name='int_5_fmt' ;name='PROCTCAE_65B_SCL' ;short_label='Loss of Urine Control Interference' ; output;
+113        		 fmt_name='sev_7_fmt' ;name='PROCTCAE_66A_SCL' ;short_label='Erection Difficulty Severity' ; output;
+114        		 fmt_name='frq_7_fmt' ;name='PROCTCAE_67A_SCL' ;short_label='Ejaculation Problems Frequency' ; output;
+115        		 fmt_name='sev_7_fmt' ;name='PROCTCAE_68A_SCL' ;short_label='Decreased Sexual Interest Severity' ; output;
+116        		 fmt_name='yn_4_fmt' ;name='PROCTCAE_69A_IND' ;short_label='Delayed Orgasm Presence' ; output;
+117        		 fmt_name='yn_4_fmt' ;name='PROCTCAE_70A_IND' ;short_label='Unable to Orgasm Presence' ; output;
+118        		 fmt_name='sev_7_fmt' ;name='PROCTCAE_71A_SCL' ;short_label='Pain During Vaginal Sex Severity' ; output;
+119        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_72A_SCL' ;short_label='Breast Enlargement/Tenderness Severity' ; output;
+120        		 fmt_name='yn_2_fmt' ;name='PROCTCAE_73A_IND' ;short_label='Bruising Presence' ; output;
+121        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_74A_SCL' ;short_label='Chills Frequency' ; output;
+122        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_74B_SCL' ;short_label='Chills Severity' ; output;
+123        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_75A_SCL' ;short_label='Excessive Sweating Frequency' ; output;
+124        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_75B_SCL' ;short_label='Excessive Sweating Severity' ; output;
+125        		 fmt_name='yn_2_fmt' ;name='PROCTCAE_76A_IND' ;short_label='Sweating Decrease Presence' ; output;
+126        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_77A_SCL' ;short_label='Hot Flashes Frequency' ; output;
+127        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_77B_SCL' ;short_label='Hot Flashes Severity' ; output;
+128        		 fmt_name='frq_5_fmt' ;name='PROCTCAE_78A_SCL' ;short_label='Nosebleeds Frequency' ; output;
+129        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_78B_SCL' ;short_label='Nosebleeds Severity' ; output;
+130        		 fmt_name='yn_3_fmt' ;name='PROCTCAE_79A_IND' ;short_label='Injection Site Reaction Presence' ; output;
+131        		 fmt_name='sev_5_fmt' ;name='PROCTCAE_80A_SCL' ;short_label='Body Odor Severity' ; output;
+132        	 run;
+
+NOTE: The data set WORK.____PROCTCAE_VARS has 124 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133        	 data ____comp_tab;
+134        		 length comp $1 frq $1 int $1 sev $1;
+135        		 comp='0' ;frq='0' ;int='0' ;sev='0' ; output;
+136        		 comp='0' ;frq='1' ;int='0' ;sev='0' ; output;
+137        		 comp='1' ;frq='1' ;int='1' ;sev='0' ; output;
+138        		 comp='1' ;frq='1' ;int='2' ;sev='0' ; output;
+139        		 comp='2' ;frq='1' ;int='3' ;sev='0' ; output;
+140        		 comp='2' ;frq='1' ;int='4' ;sev='0' ; output;
+141        		 comp='1' ;frq='1' ;int='0' ;sev='1' ; output;
+142        		 comp='1' ;frq='1' ;int='1' ;sev='1' ; output;
+143        		 comp='1' ;frq='1' ;int='2' ;sev='1' ; output;
+144        		 comp='2' ;frq='1' ;int='3' ;sev='1' ; output;
+145        		 comp='2' ;frq='1' ;int='4' ;sev='1' ; output;
+146        		 comp='1' ;frq='1' ;int='0' ;sev='2' ; output;
+147        		 comp='2' ;frq='1' ;int='1' ;sev='2' ; output;
+148        		 comp='2' ;frq='1' ;int='2' ;sev='2' ; output;
+149        		 comp='2' ;frq='1' ;int='3' ;sev='2' ; output;
+150        		 comp='3' ;frq='1' ;int='4' ;sev='2' ; output;
+151        		 comp='2' ;frq='1' ;int='0' ;sev='3' ; output;
+152        		 comp='2' ;frq='1' ;int='1' ;sev='3' ; output;
+153        		 comp='2' ;frq='1' ;int='2' ;sev='3' ; output;
+154        		 comp='3' ;frq='1' ;int='3' ;sev='3' ; output;
+155        		 comp='3' ;frq='1' ;int='4' ;sev='3' ; output;
+156        		 comp='2' ;frq='1' ;int='0' ;sev='4' ; output;
+157        		 comp='2' ;frq='1' ;int='1' ;sev='4' ; output;
+158        		 comp='3' ;frq='1' ;int='2' ;sev='4' ; output;
+159        		 comp='3' ;frq='1' ;int='3' ;sev='4' ; output;
+160        		 comp='3' ;frq='1' ;int='4' ;sev='4' ; output;
+161        		 comp='0' ;frq='2' ;int='0' ;sev='0' ; output;
+162        		 comp='1' ;frq='2' ;int='1' ;sev='0' ; output;
+163        		 comp='1' ;frq='2' ;int='2' ;sev='0' ; output;
+164        		 comp='2' ;frq='2' ;int='3' ;sev='0' ; output;
+165        		 comp='2' ;frq='2' ;int='4' ;sev='0' ; output;
+166        		 comp='1' ;frq='2' ;int='0' ;sev='1' ; output;
+167        		 comp='1' ;frq='2' ;int='1' ;sev='1' ; output;
+168        		 comp='1' ;frq='2' ;int='2' ;sev='1' ; output;
+169        		 comp='2' ;frq='2' ;int='3' ;sev='1' ; output;
+170        		 comp='2' ;frq='2' ;int='4' ;sev='1' ; output;
+171        		 comp='2' ;frq='2' ;int='0' ;sev='2' ; output;
+172        		 comp='2' ;frq='2' ;int='1' ;sev='2' ; output;
+173        		 comp='2' ;frq='2' ;int='2' ;sev='2' ; output;
+174        		 comp='3' ;frq='2' ;int='3' ;sev='2' ; output;
+175        		 comp='3' ;frq='2' ;int='4' ;sev='2' ; output;
+176        		 comp='2' ;frq='2' ;int='0' ;sev='3' ; output;
+177        		 comp='2' ;frq='2' ;int='1' ;sev='3' ; output;
+178        		 comp='2' ;frq='2' ;int='2' ;sev='3' ; output;
+179        		 comp='3' ;frq='2' ;int='3' ;sev='3' ; output;
+180        		 comp='3' ;frq='2' ;int='4' ;sev='3' ; output;
+181        		 comp='2' ;frq='2' ;int='0' ;sev='4' ; output;
+182        		 comp='2' ;frq='2' ;int='1' ;sev='4' ; output;
+183        		 comp='3' ;frq='2' ;int='2' ;sev='4' ; output;
+184        		 comp='3' ;frq='2' ;int='3' ;sev='4' ; output;
+185        		 comp='3' ;frq='2' ;int='4' ;sev='4' ; output;
+186        		 comp='1' ;frq='3' ;int='0' ;sev='0' ; output;
+187        		 comp='1' ;frq='3' ;int='1' ;sev='0' ; output;
+188        		 comp='1' ;frq='3' ;int='2' ;sev='0' ; output;
+189        		 comp='2' ;frq='3' ;int='3' ;sev='0' ; output;
+190        		 comp='2' ;frq='3' ;int='4' ;sev='0' ; output;
+191        		 comp='1' ;frq='3' ;int='0' ;sev='1' ; output;
+192        		 comp='1' ;frq='3' ;int='1' ;sev='1' ; output;
+193        		 comp='1' ;frq='3' ;int='2' ;sev='1' ; output;
+194        		 comp='2' ;frq='3' ;int='3' ;sev='1' ; output;
+195        		 comp='2' ;frq='3' ;int='4' ;sev='1' ; output;
+196        		 comp='2' ;frq='3' ;int='0' ;sev='2' ; output;
+197        		 comp='2' ;frq='3' ;int='1' ;sev='2' ; output;
+198        		 comp='2' ;frq='3' ;int='2' ;sev='2' ; output;
+199        		 comp='3' ;frq='3' ;int='3' ;sev='2' ; output;
+200        		 comp='3' ;frq='3' ;int='4' ;sev='2' ; output;
+201        		 comp='2' ;frq='3' ;int='0' ;sev='3' ; output;
+202        		 comp='2' ;frq='3' ;int='1' ;sev='3' ; output;
+203        		 comp='3' ;frq='3' ;int='2' ;sev='3' ; output;
+204        		 comp='3' ;frq='3' ;int='3' ;sev='3' ; output;
+205        		 comp='3' ;frq='3' ;int='4' ;sev='3' ; output;
+206        		 comp='2' ;frq='3' ;int='0' ;sev='4' ; output;
+207        		 comp='2' ;frq='3' ;int='1' ;sev='4' ; output;
+208        		 comp='3' ;frq='3' ;int='2' ;sev='4' ; output;
+209        		 comp='3' ;frq='3' ;int='3' ;sev='4' ; output;
+210        		 comp='3' ;frq='3' ;int='4' ;sev='4' ; output;
+211        		 comp='1' ;frq='4' ;int='0' ;sev='0' ; output;
+212        		 comp='1' ;frq='4' ;int='1' ;sev='0' ; output;
+213        		 comp='1' ;frq='4' ;int='2' ;sev='0' ; output;
+214        		 comp='2' ;frq='4' ;int='3' ;sev='0' ; output;
+215        		 comp='2' ;frq='4' ;int='4' ;sev='0' ; output;
+216        		 comp='1' ;frq='4' ;int='0' ;sev='1' ; output;
+217        		 comp='1' ;frq='4' ;int='1' ;sev='1' ; output;
+218        		 comp='2' ;frq='4' ;int='2' ;sev='1' ; output;
+219        		 comp='2' ;frq='4' ;int='3' ;sev='1' ; output;
+220        		 comp='3' ;frq='4' ;int='4' ;sev='1' ; output;
+221        		 comp='2' ;frq='4' ;int='0' ;sev='2' ; output;
+222        		 comp='2' ;frq='4' ;int='1' ;sev='2' ; output;
+223        		 comp='2' ;frq='4' ;int='2' ;sev='2' ; output;
+224        		 comp='3' ;frq='4' ;int='3' ;sev='2' ; output;
+225        		 comp='3' ;frq='4' ;int='4' ;sev='2' ; output;
+226        		 comp='2' ;frq='4' ;int='0' ;sev='3' ; output;
+227        		 comp='2' ;frq='4' ;int='1' ;sev='3' ; output;
+228        		 comp='3' ;frq='4' ;int='2' ;sev='3' ; output;
+229        		 comp='3' ;frq='4' ;int='3' ;sev='3' ; output;
+230        		 comp='3' ;frq='4' ;int='4' ;sev='3' ; output;
+231        		 comp='2' ;frq='4' ;int='0' ;sev='4' ; output;
+232        		 comp='2' ;frq='4' ;int='1' ;sev='4' ; output;
+233        		 comp='3' ;frq='4' ;int='2' ;sev='4' ; output;
+234        		 comp='3' ;frq='4' ;int='3' ;sev='4' ; output;
+235        		 comp='3' ;frq='4' ;int='4' ;sev='4' ; output;
+236        		 comp='0' ;frq='0' ;int='' ;sev='0' ; output;
+237        		 comp='1' ;frq='1' ;int='' ;sev='0' ; output;
+238        		 comp='1' ;frq='1' ;int='' ;sev='1' ; output;
+239        		 comp='1' ;frq='1' ;int='' ;sev='2' ; output;
+240        		 comp='2' ;frq='1' ;int='' ;sev='3' ; output;
+241        		 comp='2' ;frq='1' ;int='' ;sev='4' ; output;
+242        		 comp='1' ;frq='2' ;int='' ;sev='0' ; output;
+243        		 comp='1' ;frq='2' ;int='' ;sev='1' ; output;
+244        		 comp='2' ;frq='2' ;int='' ;sev='2' ; output;
+245        		 comp='2' ;frq='2' ;int='' ;sev='3' ; output;
+246        		 comp='2' ;frq='2' ;int='' ;sev='4' ; output;
+247        		 comp='1' ;frq='3' ;int='' ;sev='0' ; output;
+248        		 comp='1' ;frq='3' ;int='' ;sev='1' ; output;
+249        		 comp='2' ;frq='3' ;int='' ;sev='2' ; output;
+250        		 comp='3' ;frq='3' ;int='' ;sev='3' ; output;
+251        		 comp='3' ;frq='3' ;int='' ;sev='4' ; output;
+252        		 comp='1' ;frq='4' ;int='' ;sev='0' ; output;
+253        		 comp='1' ;frq='4' ;int='' ;sev='1' ; output;
+254        		 comp='2' ;frq='4' ;int='' ;sev='2' ; output;
+255        		 comp='3' ;frq='4' ;int='' ;sev='3' ; output;
+256        		 comp='3' ;frq='4' ;int='' ;sev='4' ; output;
+257        		 comp='0' ;frq='' ;int='0' ;sev='0' ; output;
+258        		 comp='1' ;frq='' ;int='0' ;sev='1' ; output;
+259        		 comp='1' ;frq='' ;int='1' ;sev='1' ; output;
+260        		 comp='1' ;frq='' ;int='2' ;sev='1' ; output;
+261        		 comp='2' ;frq='' ;int='3' ;sev='1' ; output;
+262        		 comp='2' ;frq='' ;int='4' ;sev='1' ; output;
+263        		 comp='1' ;frq='' ;int='0' ;sev='2' ; output;
+264        		 comp='1' ;frq='' ;int='1' ;sev='2' ; output;
+265        		 comp='2' ;frq='' ;int='2' ;sev='2' ; output;
+266        		 comp='2' ;frq='' ;int='3' ;sev='2' ; output;
+267        		 comp='3' ;frq='' ;int='4' ;sev='2' ; output;
+268        		 comp='1' ;frq='' ;int='0' ;sev='3' ; output;
+269        		 comp='2' ;frq='' ;int='1' ;sev='3' ; output;
+270        		 comp='2' ;frq='' ;int='2' ;sev='3' ; output;
+271        		 comp='3' ;frq='' ;int='3' ;sev='3' ; output;
+272        		 comp='3' ;frq='' ;int='4' ;sev='3' ; output;
+273        		 comp='2' ;frq='' ;int='0' ;sev='4' ; output;
+274        		 comp='2' ;frq='' ;int='1' ;sev='4' ; output;
+275        		 comp='2' ;frq='' ;int='2' ;sev='4' ; output;
+276        		 comp='3' ;frq='' ;int='3' ;sev='4' ; output;
+277        		 comp='3' ;frq='' ;int='4' ;sev='4' ; output;
+278        		 comp='0' ;frq='0' ;int='0' ;sev='' ; output;
+279        		 comp='1' ;frq='1' ;int='0' ;sev='' ; output;
+280        		 comp='1' ;frq='1' ;int='1' ;sev='' ; output;
+281        		 comp='1' ;frq='1' ;int='2' ;sev='' ; output;
+282        		 comp='2' ;frq='1' ;int='3' ;sev='' ; output;
+283        		 comp='2' ;frq='1' ;int='4' ;sev='' ; output;
+284        		 comp='1' ;frq='2' ;int='0' ;sev='' ; output;
+285        		 comp='1' ;frq='2' ;int='1' ;sev='' ; output;
+286        		 comp='1' ;frq='2' ;int='2' ;sev='' ; output;
+287        		 comp='2' ;frq='2' ;int='3' ;sev='' ; output;
+288        		 comp='2' ;frq='2' ;int='4' ;sev='' ; output;
+289        		 comp='1' ;frq='3' ;int='0' ;sev='' ; output;
+290        		 comp='1' ;frq='3' ;int='1' ;sev='' ; output;
+291        		 comp='2' ;frq='3' ;int='2' ;sev='' ; output;
+292        		 comp='3' ;frq='3' ;int='3' ;sev='' ; output;
+293        		 comp='3' ;frq='3' ;int='4' ;sev='' ; output;
+294        		 comp='1' ;frq='4' ;int='0' ;sev='' ; output;
+295        		 comp='1' ;frq='4' ;int='1' ;sev='' ; output;
+296        		 comp='2' ;frq='4' ;int='2' ;sev='' ; output;
+297        		 comp='3' ;frq='4' ;int='3' ;sev='' ; output;
+298        		 comp='3' ;frq='4' ;int='4' ;sev='' ; output;
+299        		 comp='0' ;frq='0' ;int='' ;sev='' ; output;
+300        		 comp='1' ;frq='1' ;int='' ;sev='' ; output;
+301        		 comp='1' ;frq='2' ;int='' ;sev='' ; output;
+302        		 comp='2' ;frq='3' ;int='' ;sev='' ; output;
+303        		 comp='3' ;frq='4' ;int='' ;sev='' ; output;
+304        		 comp='0' ;frq='' ;int='' ;sev='0' ; output;
+305        		 comp='1' ;frq='' ;int='' ;sev='1' ; output;
+306        		 comp='2' ;frq='' ;int='' ;sev='2' ; output;
+307        		 comp='3' ;frq='' ;int='' ;sev='3' ; output;
+308        		 comp='3' ;frq='' ;int='' ;sev='4' ; output;
+309        		 comp='0' ;frq='' ;int='0' ;sev='' ; output;
+310        		 comp='1' ;frq='' ;int='1' ;sev='' ; output;
+311        		 comp='1' ;frq='' ;int='2' ;sev='' ; output;
+312        		 comp='2' ;frq='' ;int='3' ;sev='' ; output;
+313        		 comp='2' ;frq='' ;int='4' ;sev='' ; output;
+314        	run;
+
+NOTE: The data set WORK.____COMP_TAB has 179 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+315        	data ____map_ref0;
+316        		 length fmt $100 qset $100 whr $100;
+317        		 fmt='frq' ;qset='16 67' ;whr='frq ^="" and sev ="" and int =""' ; output;
+318        		 fmt='sev' ;qset='1 2 4 6 7 15 21 25 26 28 30 36 45 60 61 66 68 71 72 80' ;whr='frq ="" and sev ^="" and int =""' ; output;
+319        		 fmt='int' ;qset='27 59' ;whr='frq ="" and sev ="" and int ^=""' ; output;
+320        		 fmt='frq sev' ;qset='9 10 11 13 14 23 74 75 77 78' ;whr='frq ^="" and sev ^="" and int =""' ; output;
+321        		 fmt='frq int' ;qset='18 62 63 65' ;whr='frq ^="" and sev ="" and int ^=""' ; output;
+322        		 fmt='sev int' ;qset='3 8 19 20 39 40 41 44 46 47 52 53' ;whr='frq ="" and sev ^="" and int ^=""' ; output;
+323        		 fmt='frq sev int' ;qset='17 22 48 49 50 51 54 55 56' ;whr='frq ^="" and sev ^="" and int ^=""' ; output;
+324         	run;
+
+NOTE: The data set WORK.____MAP_REF0 has 7 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+325        	proc format;
+326        		invalue int_5_fmt (upcase)
+327        			'NOT AT ALL' = 0
+328        			'A LITTLE BIT' = 1
+329        			'SOMEWHAT' = 2
+330        			'QUITE A BIT' = 3
+331        			'VERY MUCH' = 4
+332        			' ' = .
+333        			other = 100;
+334        		invalue sev_6_fmt (upcase)
+335        			'NONE' = 0
+336        			'MILD' = 1
+337        			'MODERATE' = 2
+338        			'SEVERE' = 3
+339        			'VERY SEVERE' = 4
+340        			'NOT APPLICABLE' = .
+341        			' ' = .
+342        			other = 100;;
+343        		invalue sev_5_fmt (upcase)
+344        			'NONE' = 0
+345        			'MILD' = 1
+346        			'MODERATE' = 2
+347        			'SEVERE' = 3
+348        			'VERY SEVERE' = 4
+349        			' ' = .
+350        			other = 100;;
+351        		invalue sev_7_fmt (upcase)
+352        			'NONE' = 0
+353        			'MILD' = 1
+354        			'MODERATE' = 2
+355        			'SEVERE' = 3
+356        			'VERY SEVERE' = 4
+357        			'NOT SEXUALLY ACTIVE' = .
+358        			'PREFER NOT TO ANSWER' = .
+359        			' ' = .
+360        			other = 100;;
+361        		invalue frq_5_fmt (upcase)
+362        			'NEVER' = 0
+363        			'RARELY' = 1
+364        			'OCCASIONALLY' = 2
+365        			'FREQUENTLY' = 3
+366        			'ALMOST CONSTANTLY' = 4
+367        			' ' = .
+368        			other = 100;;
+369        		invalue frq_7_fmt (upcase)
+370        			'NEVER' = 0
+371        			'RARELY' = 1
+372        			'OCCASIONALLY' = 2
+373        			'FREQUENTLY' = 3
+374        			'ALMOST CONSTANTLY' = 4
+375        			'NOT SEXUALLY ACTIVE' = .
+376        			'PREFER NOT TO ANSWER' = .
+377        			' ' = .
+378        			other = 100;;
+379        		invalue yn_2_fmt (upcase)
+380        			'YES' = 1
+381        			'NO' = 0
+382        			' ' = .
+383        			other = 100;;
+384        		invalue yn_3_fmt (upcase)
+385        			'YES' = 1
+386        			'NO' = 0
+387        			'NOT APPLICABLE' = .
+388        			' ' = .
+389        			other = 100;;
+390        		invalue yn_4_fmt (upcase)
+391        			'YES' = 1
+392        			'NO' = 0
+393        			'NOT SEXUALLY ACTIVE' = .
+394        			'PREFER NOT TO ANSWER' = .
+395        			' ' = .
+396        			other = 100;;
+397        	run;
+NOTE: Informat INT_5_FMT has been output.
+NOTE: Informat SEV_6_FMT has been output.
+NOTE: Informat SEV_5_FMT has been output.
+NOTE: Informat SEV_7_FMT has been output.
+NOTE: Informat FRQ_5_FMT has been output.
+NOTE: Informat FRQ_7_FMT has been output.
+NOTE: Informat YN_2_FMT has been output.
+NOTE: Informat YN_3_FMT has been output.
+NOTE: Informat YN_4_FMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+398        	data ____proctcae_comp_vars;
+399        		set ____proctcae_vars;
+400        		num = input(compress(name,,"kd"), best8.);
+401        	run;
+
+NOTE: There were 100 observations read from the data set WORK.____PROCTCAE_VARS.
+NOTE: The data set WORK.____PROCTCAE_COMP_VARS has 100 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+402        	data ____proctcae_comp_vars(keep=name comp_label);
+403        		set ____proctcae_comp_vars (rename=(name=org_name));
+404        		by num;
+405        		if first.num;
+406        		call scan(short_label, -1, pos, length);
+407        		comp_label=substr(short_label, 1, pos-2);
+408        		name = "PROCTCAE_"||strip(num)||"_COMP";
+409        	run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      408:29
+
+NOTE: There were 100 observations read from the data set WORK.____PROCTCAE_COMP_VARS.
+NOTE: The data set WORK.____PROCTCAE_COMP_VARS has 62 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+410        		data PROCTCAE_table;
+411        			set ____proctcae_vars (drop=fmt_name);
+412        		run;
+
+NOTE: There were 100 observations read from the data set WORK.____PROCTCAE_VARS.
+NOTE: The data set WORK.PROCTCAE_TABLE has 100 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+413        		data ____conts0;
+414        			set ____proctcae_vars;
+415        			qnum = input(compress(name,, "kd"), best8.);
+416        		run;
+
+NOTE: There were 100 observations read from the data set WORK.____PROCTCAE_VARS.
+NOTE: The data set WORK.____CONTS0 has 100 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+417        		data ____conts1;
+418        			set ____conts0;
+419        			length fmt_list $30;
+420        			by qnum;
+421        			retain fmt_list;
+422        			if first.qnum then do;
+423        				rank = 0;
+424        				fmt_list = "";
+425        			end;
+426        			fmt_list = catx(" ", fmt_list, fmt_name);
+427        			rank + 1;
+428        		run;
+
+NOTE: There were 100 observations read from the data set WORK.____CONTS0.
+NOTE: The data set WORK.____CONTS1 has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+429        		proc sql noprint;
+430        			create table ____conts2 as
+431        			select *, max(rank) as item_nums
+432        			from ____conts1
+433        			group by qnum;
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.____CONTS2 created, with 100 rows and 7 columns.
+434        		quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+435        		data ____map_ref;
+436        			set ____map_ref0 end = last_rank;
+437        			rank + 1;
+438        			if last_rank then do;
+439        				call symput("max_map", rank);
+440        			end;
+441        		run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      439:28
+
+NOTE: There were 7 observations read from the data set WORK.____MAP_REF0.
+NOTE: The data set WORK.____MAP_REF has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+442
+443        /* check: apply the informats and look at the reference tables */
+444        data work.check;
+445        	length text $20;
+446        	input text & ;
+447        	sev = input(upcase(strip(text)), sev_5_fmt.);
+448        	frq = input(upcase(strip(text)), frq_5_fmt.);
+449        	yn  = input(upcase(strip(text)), yn_2_fmt.);
+450        	datalines;
+461        ;
+462        run;
+
+NOTE: The data set WORK.CHECK has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+463        proc print data=work.check; run;
+
+NOTE: There were 10 observations read from the data set WORK.CHECK.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+464        proc print data=work.PROCTCAE_table(obs=8); run;
+
+NOTE: There were 8 observations read from the data set WORK.PROCTCAE_TABLE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+465        proc print data=work.____proctcae_comp_vars(obs=10); run;
+
+NOTE: There were 10 observations read from the data set WORK.____PROCTCAE_COMP_VARS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+466        proc print data=work.____map_ref; run;
+
+NOTE: There were 7 observations read from the data set WORK.____MAP_REF.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
